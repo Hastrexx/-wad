@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "villagerbucket",
+  "version": "1.0.0",
+  "name": "Villager Bucket",
+  "description": "Carry villagers around in a bucket. Server-side, works with vanilla clients.",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.villagerbucket.VillagerBucket"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
