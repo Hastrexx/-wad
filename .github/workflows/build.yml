@@ -12,8 +12,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.8.0'
-      - run: gradle build
+      - name: Find the project and build
+        run: |
+          for z in *.zip; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
+          file=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$file" ]; then
+            echo "settings.gradle is missing. Files in the repo:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          gradle build -p "$(dirname "$file")"
       - uses: actions/upload-artifact@v4
         with:
           name: villagerbucket-jar
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
